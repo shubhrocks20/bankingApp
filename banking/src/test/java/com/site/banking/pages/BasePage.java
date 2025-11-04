@@ -26,4 +26,29 @@ public class BasePage {
     public void navigateToUrl(String url) {
         driver.get(url);
     }
+
+    /**
+     * Pause test execution for a short, configurable duration so UI actions are visible to humans.
+     * Use system property -DslowdownMillis to override the default (700ms).
+     */
+    public void slowDown() {
+        slowDownMillis(getSlowdownMillis());
+    }
+
+    public void slowDownMillis(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private long getSlowdownMillis() {
+        String prop = System.getProperty("slowdownMillis", "700");
+        try {
+            return Long.parseLong(prop);
+        } catch (NumberFormatException e) {
+            return 700L;
+        }
+    }
 }

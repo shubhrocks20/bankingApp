@@ -51,14 +51,8 @@ public class LoginPage extends BasePage {
     // Page Actions
     public void navigateToLoginPage(String baseUrl) {
         driver.get(baseUrl + "/login");
-        
-        // Wait for Angular to load
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
-        
+        // Wait for Angular to load and be visible to humans
+        slowDown();
         // Wait for page to be fully loaded
         wait.until(ExpectedConditions.visibilityOf(usernameInput));
     }
@@ -70,13 +64,8 @@ public class LoginPage extends BasePage {
         
         // Scroll element into view if needed
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", usernameInput);
-        
-        // Small wait after scroll
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Small visual pause after scroll
+        slowDown();
         
         // Clear and enter username
         usernameInput.clear();
@@ -90,13 +79,8 @@ public class LoginPage extends BasePage {
         
         // Scroll element into view if needed
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", passwordInput);
-        
-        // Small wait after scroll
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Small visual pause after scroll
+        slowDown();
         
         // Clear and enter password
         passwordInput.clear();
@@ -111,11 +95,8 @@ public class LoginPage extends BasePage {
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", loginButton);
         
         // Small wait
-        try {
-            Thread.sleep(300);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Small visual pause before click
+        slowDown();
         
         // Click using JavaScript if normal click fails
         try {

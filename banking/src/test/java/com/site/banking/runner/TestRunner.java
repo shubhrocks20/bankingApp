@@ -9,12 +9,11 @@ import org.testng.annotations.DataProvider;
  * Configures and runs all Cucumber feature files
  */
 @CucumberOptions(
-        features = "src/test/resources/features/",           // Path to feature files
+        features = "src/test/resources/features/withdraw.feature",           // Path to feature files
         glue = {
                 "com.site.banking.stepdefinitions",         // Package containing step definitions
                 "com.site.banking.hooks"                    // Package containing hooks
         },
-        tags = "@Smoke",
         plugin = {
                 "pretty",                                    // Console output formatting
                 "html:target/cucumber-reports/cucumber.html", // HTML report

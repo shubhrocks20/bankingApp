@@ -41,6 +41,9 @@ public class RegisterPage extends BasePage {
 
     @FindBy(id = "toast-description")
     private WebElement welcomeMessage;
+
+    @FindBy(id = "toast-description")
+    private WebElement errorMessage;
     @FindBy(id = "login-link")
     private WebElement loginLink;
     
@@ -54,18 +57,21 @@ public class RegisterPage extends BasePage {
     
     public void navigateTo(String baseUrl) {
        driver.get(baseUrl + "/register");
-        
-        // Wait for Angular to load
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+       // Wait for Angular to load and be visible to humans
+        slowDown();
         
         // Wait for page to be fully loaded
         wait.until(ExpectedConditions.visibilityOf(usernameInput));
     }
-    
+    public boolean isToastCameUp(){
+         wait.until(ExpectedConditions.visibilityOf(errorMessage));
+         return errorMessage.isDisplayed();
+    }
+
+    public String errorToastmessage(){
+        wait.until(ExpectedConditions.visibilityOf(errorMessage));
+        return errorMessage.getText();
+    }
     public void enterFirstName(String firstName) {
         wait.until(ExpectedConditions.visibilityOf(firstNameInput));
         wait.until(ExpectedConditions.elementToBeClickable(firstNameInput));
@@ -136,17 +142,20 @@ public class RegisterPage extends BasePage {
         
         try {
             registerButton.click();
+            slowDown();
         } catch (Exception e) {
             // Fallback to JavaScript click
         }
     }
-    
+
+
     public void clickLoginLink() {
         wait.until(ExpectedConditions.visibilityOf(loginLink));
         wait.until(ExpectedConditions.elementToBeClickable(loginLink));
         
         try {
             loginLink.click();
+            slowDown();
         } catch (Exception e) {
         }
     }
@@ -158,6 +167,7 @@ public class RegisterPage extends BasePage {
     }
     
 
+
     public boolean isRegisterButtonEnabled() {
         try {
             wait.until(ExpectedConditions.visibilityOf(registerButton));
@@ -166,7 +176,17 @@ public class RegisterPage extends BasePage {
             return false;
         }
     }
-    
+
+    public boolean isRegisterButtonDisabled() {
+        try {
+            wait.until(ExpectedConditions.visibilityOf(registerButton));
+            System.out.println(registerButton.isDisplayed());
+            System.out.println(registerButton.getAttribute("disabled"));
+            return registerButton.isDisplayed() && registerButton.getAttribute("disabled") != null;
+        } catch (Exception e) {
+            return false;
+        }
+    }
     // Getter methods for form validation
     public String getFirstNameValue() {
         return firstNameInput.getAttribute("value");

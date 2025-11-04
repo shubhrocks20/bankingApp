@@ -90,11 +90,8 @@ public class RegisterStepDefinitions {
     public void iClickOnTheRegisterButton() {
         registerPage.clickRegisterButton();
         // Give some time for the action to process
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-        }
+        // Visual pause so testers can see the action complete
+        registerPage.slowDownMillis(1000);
     }
 
     @When("I click on the login link")
@@ -104,18 +101,20 @@ public class RegisterStepDefinitions {
 
     @Then("the register button should be disabled")
     public void theRegisterButtonShouldBeDisabled() {
-        // Aligned with Login SD's style: minimal try-catch
         try {
             WebElement registerButton = wait.until(
-                ExpectedConditions.presenceOfElementLocated(
-                    By.cssSelector("ui-button[id='register-button'] button")
-                )
+                    ExpectedConditions.presenceOfElementLocated(
+                            By.cssSelector("ui-button[id='register-button'] button")
+                    )
             );
-            String disabledAttr = registerButton.getAttribute("disabled");
-            boolean isEnabled = registerButton.isEnabled();
 
-            Assert.assertTrue((disabledAttr != null || !isEnabled), 
-                "Register button should be disabled when fields are empty. disabledAttr=" + disabledAttr + ", isEnabled=" + isEnabled);
+            // Wait a bit for Angular to update the button state (Kept for stability)
+            registerPage.slowDownMillis(500);
+
+            String disabledAttr = registerButton.getAttribute("disabled");
+
+            Assert.assertTrue((registerPage.isRegisterButtonDisabled()),
+                    "Register button should be disabled");
         } catch (Exception e) {
             Assert.fail("Could not verify register button state: " + e.getMessage());
         }
@@ -132,7 +131,7 @@ public class RegisterStepDefinitions {
             );
 
             // Wait a bit for Angular to update the button state (Kept for stability)
-            Thread.sleep(500);
+            registerPage.slowDownMillis(500);
 
             String disabledAttr = registerButton.getAttribute("disabled");
             boolean isEnabled = registerButton.isEnabled();
@@ -154,12 +153,8 @@ public class RegisterStepDefinitions {
     public void iShouldSeeAnErrorToast() {
         // Aligned with Login SD's style: minimal try-catch
         try {
-            WebElement errorToast = wait.until(
-                ExpectedConditions.presenceOfElementLocated(
-                    By.cssSelector("[data-toast-type='error']")
-                )
-            );
-            Assert.assertTrue(errorToast.isDisplayed(), "Error toast should be visible");
+
+            Assert.assertTrue(registerPage.isToastCameUp(), "Error toast should be visible");
         } catch (Exception e) {
             Assert.fail("Error toast not found: " + e.getMessage());
         }
@@ -169,13 +164,9 @@ public class RegisterStepDefinitions {
     public void iShouldSeeAnErrorToastOrSuccessToast() {
         // Aligned with Login SD's style: minimal try-catch
         try {
-            wait.until(ExpectedConditions.or(
-                ExpectedConditions.presenceOfElementLocated(By.cssSelector("[data-toast-type='success']")),
-                ExpectedConditions.presenceOfElementLocated(By.cssSelector("[data-toast-type='error']"))
-            ));
 
-            List<WebElement> toasts = driver.findElements(By.cssSelector("[data-toast-type]"));
-            Assert.assertTrue(!toasts.isEmpty(), "At least one toast should be visible");
+
+            Assert.assertTrue(registerPage.isToastCameUp(), "At least one toast should be visible");
         } catch (Exception e) {
             Assert.fail("No toast found: " + e.getMessage());
         }
@@ -185,14 +176,9 @@ public class RegisterStepDefinitions {
     public void theErrorToastShouldContainInDescription(String expectedText) {
         // Aligned with Login SD's style: minimal try-catch
         try {
-            WebElement descriptionElement = wait.until(
-                ExpectedConditions.presenceOfElementLocated(
-                    By.cssSelector("[data-toast-type='error'] [id^='toast-description-']")
-                )
-            );
-            String actualMessage = descriptionElement.getText();
-            Assert.assertTrue(actualMessage.toLowerCase().contains(expectedText.toLowerCase()), 
-                "Error message should contain '" + expectedText + "', but was: " + actualMessage);
+
+            Assert.assertTrue(registerPage.errorToastmessage().toLowerCase().contains(expectedText.toLowerCase()),
+                "Error message should contain '" + expectedText + "', but was: " + registerPage.errorToastmessage());
         } catch (Exception e) {
             // Changed the nested try-catch to a simpler fail call if the primary check fails
             Assert.fail("Error message containing '" + expectedText + "' not found. " + e.getMessage());

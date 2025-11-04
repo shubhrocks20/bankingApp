@@ -47,12 +47,8 @@ public class LoginStepDefinitions {
 
     @Then("I should be redirected to the dashboard")
     public void iShouldBeRedirectedToTheDashboard() {
-        // Wait for redirection
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Gentle slowdown to let navigation finish and be visible
+        loginPage.slowDown();
         Assert.assertTrue(loginPage.isOnDashboard(), "User is not redirected to dashboard");
     }
 
@@ -63,12 +59,8 @@ public class LoginStepDefinitions {
 
     @Then("I should see an error message {string}")
     public void iShouldSeeAnErrorMessage(String expectedError) {
-        // Wait for error message to appear
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Gentle slowdown to allow error toast to appear
+        loginPage.slowDown();
         String actualError = loginPage.getErrorMessage();
         Assert.assertTrue(actualError.contains(expectedError) || 
                          expectedError.contains("Invalid credentials"), 
@@ -87,23 +79,15 @@ public class LoginStepDefinitions {
 
     @Then("I should be redirected to the registration page")
     public void iShouldBeRedirectedToTheRegistrationPage() {
-        // Wait for redirection
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Gentle slowdown to allow navigation animation
+        loginPage.slowDown();
         Assert.assertTrue(driver.getCurrentUrl().contains("/register"), 
                          "User is not redirected to registration page");
     }
 
     @And("I am on the dashboard")
     public void iAmOnTheDashboard() {
-        try {
-            Thread.sleep(2000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        loginPage.slowDown();
         Assert.assertTrue(loginPage.isOnDashboard(), "User is not on dashboard");
     }
 

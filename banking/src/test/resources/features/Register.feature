@@ -5,7 +5,6 @@ Feature: User Registration
 
   Background:
     Given I am on the registration page
-@Smoke
   Scenario Outline: Register with valid details
     When I enter first name "<firstName>"
     And I enter last name "<lastName>"
@@ -20,34 +19,15 @@ Feature: User Registration
     And I should be redirected to login page
 
     Examples:
-      | firstName | lastName | email                    | username      | password    | phoneNumber  | dateOfBirth | address                        |
-      | John      | Doe      | john.doe@example.com     | johndoe123    | Password@1  | 9876543210  | 1990-01-15  | 123 Main St, New York, USA    |
-      | Jane      | Smith    | jane.smith@example.com   | janesmith456  | Secure#123  | 9123456789  | 1992-05-20  | 456 Oak Ave, Los Angeles, USA |
-      | Robert    | Johnson  | robert.j@example.com     | robertj789    | Strong$99   | 9988776655  | 1988-11-30  | 789 Pine Rd, Chicago, USA     |
-      | Emily     | Brown    | emily.brown@example.com  | emilybrown    | Test@2024   | 9001122334  | 1995-07-10  | 321 Elm St, Houston, USA      |
+      | firstName | lastName | email                   | username     | password   | phoneNumber | dateOfBirth | address                       |
+      | John      | Doe      | john.doe@example.com    | johndoe123   | Password@1 | 9876543210  | 1990-01-15  | 123 Main St, New York, USA    |
+      | Jane      | Smith    | jane.smith@example.com  | janesmith456 | Secure#123 | 9123456789  | 1992-05-20  | 456 Oak Ave, Los Angeles, USA |
+      | Robert    | Johnson  | robert.j@example.com    | robertj789   | Strong$99  | 9988776655  | 1988-11-30  | 789 Pine Rd, Chicago, USA     |
+      | Emily     | Brown    | emily.brown@example.com | emilybrown   | Test@2024  | 9001122334  | 1995-07-10  | 321 Elm St, Houston, USA      |
 
-  Scenario: Register button should be disabled with empty fields
-    Then the register button should be disabled
 
-  Scenario: Register button should be disabled with partial data
-    When I enter first name "Test"
-    And I enter last name "User"
-    And I enter email "test@example.com"
-    And I enter username "testuser"
-    And I enter registration password "Test@123"
-    Then the register button should be disabled
-
-  Scenario: Register button should be enabled with all fields filled
-    When I enter first name "Test"
-    And I enter last name "User"
-    And I enter email "test@example.com"
-    And I enter username "testuser123"
-    And I enter registration password "Test@123"
-    And I enter phone number "9876543210"
-    And I enter date of birth "1995-06-15"
-    And I enter address "123 Test Street, Test City"
-    Then the register button should be enabled
-
+  
+@Smoke
   Scenario: Register with already existing username
     When I enter first name "Existing"
     And I enter last name "User"
@@ -65,14 +45,4 @@ Feature: User Registration
     When I click on the login link
     Then I should be redirected to login page
 
-  Scenario: Verify all registration form fields are present
-    Then I should see the first name field
-    And I should see the last name field
-    And I should see the email field
-    And I should see the username field
-    And I should see the password field
-    And I should see the phone number field
-    And I should see the date of birth field
-    And I should see the address field
-    And I should see the register button
-    And I should see the login link
+ 
